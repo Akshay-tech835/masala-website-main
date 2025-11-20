@@ -588,12 +588,17 @@ const cartItems = cart;
     </p>
   </div>
 
-  <Link
-    to="/tracker"
-    className="inline-block px-8 py-4 rounded-2xl text-white font-bold text-lg bg-gradient-to-r from-[#9F581C] to-[#DDCCA1] hover:shadow-2xl transition-all shadow-xl hover:scale-105"
-  >
-    Track Your Order
-  </Link>
+ <Link
+  to="/tracker"
+  state={{ 
+    items: cartItems,
+    total: total.toFixed(2)
+  }}
+  className="inline-block px-8 py-4 rounded-2xl text-white font-bold text-lg bg-gradient-to-r from-[#9F581C] to-[#DDCCA1] hover:shadow-2xl transition-all shadow-xl hover:scale-105"
+>
+  Track Your Order
+</Link>
+
 </div>
 
     </div>

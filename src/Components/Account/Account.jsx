@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useWishlist } from "../../context/WishlistContext";
+import AuthModal from "../../components/Auth/AuthModal";
 
 
 import {
@@ -35,6 +36,23 @@ const Account = () => {
     phone: "7894561230",
   });
   const [profileSaveMsg, setProfileSaveMsg] = useState("");
+  // Profile image state
+const [profileImage, setProfileImage] = useState(
+  localStorage.getItem("profileImage") || ""
+);
+
+const handleProfileImageChange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    setProfileImage(reader.result);
+    localStorage.setItem("profileImage", reader.result);
+  };
+  reader.readAsDataURL(file);
+};
+
 
   // Addresses
   const [addresses, setAddresses] = useState([
@@ -58,6 +76,22 @@ const Account = () => {
     isDefault: false,
   });
   const [addressSaveMsg, setAddressSaveMsg] = useState("");
+
+  const handleDeleteAddress = (id) => {
+  if (window.confirm("Are you sure you want to delete this address?")) {
+    setAddresses((prev) => prev.filter((a) => a.id !== id));
+    setAddressSaveMsg("✅ Address deleted");
+
+    // Clear the message after 3 seconds
+    setTimeout(() => setAddressSaveMsg(""), 3000);
+
+    // If editing the deleted address, close the form
+    if (editingAddressId === id) {
+      handleCancelAddressEdit();
+    }
+  }
+};
+
 
   // Payment methods
   const [paymentMethods, setPaymentMethods] = useState([
@@ -200,11 +234,16 @@ const Account = () => {
     setProfile((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSaveProfile = () => {
-    setIsEditingProfile(false);
-    setProfileSaveMsg("✅ Profile saved");
-    setTimeout(() => setProfileSaveMsg(""), 3000);
-  };
+ const handleSaveProfile = () => {
+  setIsEditingProfile(false);
+
+  // Save to localStorage
+  localStorage.setItem("userProfile", JSON.stringify(profile));
+
+  setProfileSaveMsg("✅ Profile saved");
+  setTimeout(() => setProfileSaveMsg(""), 3000);
+};
+
 
   // Address handlers
   const openAddAddressForm = () => {
@@ -313,6 +352,27 @@ const Account = () => {
   const handleReorder = (orderId) => {
     alert(`Reorder triggered for ${orderId}`);
   };
+
+const [logoutMsg, setLogoutMsg] = useState("");
+const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+
+  const handleSignOut = () => {
+    // Clear user data
+    localStorage.removeItem("userProfile");
+    localStorage.removeItem("profileImage");
+    localStorage.removeItem("authToken");
+
+    // Show notification
+    setLogoutMsg("✅ You have successfully logged out");
+
+    // Redirect after a short delay so user sees the message
+    setTimeout(() => {
+      setLogoutMsg("");
+       setIsAuthModalOpen(true); // open modal
+  }, 1000);
+};
+
 
   // UI small helpers
   const statusBadgeClass = (status) => {
@@ -632,15 +692,23 @@ const Account = () => {
                   </div>
                   <p style={{ color: "#9F581C" }}>{addr.address}</p>
                 </div>
-                <div className="flex gap-2">
-                  <button
-                    className="p-2 border rounded-lg transition-colors hover:bg-gray-50"
-                    style={{ borderColor: "#E6D7B3" }}
-                    onClick={() => handleEditAddress(addr)}
-                  >
-                    <Edit3 size={16} style={{ color: "#9F581C" }} />
-                  </button>
-                </div>
+               <div className="flex gap-2">
+  <button
+    className="p-2 border rounded-lg transition-colors hover:bg-gray-50"
+    style={{ borderColor: "#E6D7B3" }}
+    onClick={() => handleEditAddress(addr)}
+  >
+    <Edit3 size={16} style={{ color: "#9F581C" }} />
+  </button>
+  <button
+    className="p-2 border rounded-lg transition-colors hover:bg-red-50"
+    style={{ borderColor: "#E6D7B3", color: "#E53E3E" }}
+    onClick={() => handleDeleteAddress(addr.id)}
+  >
+    Delete
+  </button>
+</div>
+
               </div>
             ))}
 
@@ -929,41 +997,75 @@ const Account = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F9F3E4] to-[#F5E3BE] pt-24">
       <div className="max-w-6xl mx-auto px-4 py-18">
+        
         {/* Header card */}
 <div className="bg-white rounded-xl p-6 shadow-sm border border-[#E6D7B3] mb-8">
   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     {/* Left: Avatar + Welcome */}
-    <div className="flex items-center gap-4">
+   <div className="flex items-center gap-4">
+  <div className="relative w-16 h-16 flex-shrink-0">
+    {profileImage ? (
+      <img
+        src={profileImage}
+        alt="Profile"
+        className="w-16 h-16 rounded-full object-cover border-2 border-white"
+      />
+    ) : (
       <div
-        className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white flex-shrink-0"
+        className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white"
         style={{ backgroundColor: "#9F581C" }}
       >
-        CB
+        {profile.firstName.charAt(0).toUpperCase()}
+        {profile.lastName.charAt(0).toUpperCase()}
       </div>
-      <div className="text-center sm:text-left">
-        <h1
-          className="text-xl sm:text-2xl font-bold"
-          style={{ color: "#4B2E05" }}
-        >
-          Welcome back, Charan
-        </h1>
-        <p
-          className="text-sm sm:text-base leading-snug"
-          style={{ color: "#9F581C" }}
-        >
-          Manage your account and track your fresh groceries
-        </p>
-      </div>
-    </div>
+    )}
+    {isEditingProfile && (
+      <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer border border-gray-300">
+        <input type="file" className="hidden" onChange={handleProfileImageChange} />
+        <Edit3 size={14} style={{ color: "#9F581C" }} />
+      </label>
+    )}
+  </div>
+
+  <div className="text-center sm:text-left">
+    <h1
+      className="text-xl sm:text-2xl font-bold"
+      style={{ color: "#4B2E05" }}
+    >
+      Welcome back, {profile.firstName}
+    </h1>
+    <p
+      className="text-sm sm:text-base leading-snug"
+      style={{ color: "#9F581C" }}
+    >
+      Manage your account and track your fresh groceries
+    </p>
+  </div>
+</div>
+
 
     {/* Right: Sign Out */}
-    <button
-      className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white w-full sm:w-auto"
-      style={{ backgroundColor: "#9F581C" }}
-    >
-      <LogOut size={16} />
-      Sign Out
-    </button>
+{/* Right: Sign Out */}
+<button
+  className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white w-full sm:w-auto cursor-pointer hover:opacity-90 transition-all"
+  style={{ backgroundColor: "#9F581C" }}
+  onClick={handleSignOut}
+>
+  <LogOut size={16} />
+  Sign Out
+</button>
+
+{/* Notification Toast */}
+{logoutMsg && (
+  <div
+    className="fixed top-5 right-5 bg-green-100 text-green-700 px-4 py-2 rounded shadow-md"
+    style={{ zIndex: 50 }}
+  >
+    {logoutMsg}
+  </div>
+)}
+
+
   </div>
 </div>
 
@@ -1012,6 +1114,10 @@ const Account = () => {
           <div className="lg:col-span-3">{renderTabContent()}</div>
         </div>
       </div>
+      <AuthModal
+  isOpen={isAuthModalOpen}
+  onClose={() => setIsAuthModalOpen(false)}
+/>
     </div>
   );
 };

@@ -8,9 +8,15 @@ import {
   Shield,
   ChefHat,
   Filter,
+  ChevronRight,
+  ChevronLeft,
+  Ribbon,
+  Leaf,
+
+  
 } from "lucide-react";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+
 import Products from "../Products/Products";
 import banner from "/banner.png";
 import banner2 from "/banner2.png";
@@ -370,43 +376,49 @@ export default function PaneerHome() {
 </section>
 
 
-      {/* Features */}
-     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-    {/* Free Delivery */}
-    <div className="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-[#E6D7B3] flex items-center space-x-4">
-      <div className="bg-gradient-to-br from-[#DDCCA1] to-[#F3E5B5] p-3 rounded-xl">
-        <Truck className="w-10 h-10 text-[#9F581C]" />
-      </div>
-      <div>
-        <h3 className="font-semibold text-[#4B2E05]">Free Delivery</h3>
-        <p className="text-sm text-[#6B4A1C]">On orders above ₹500</p>
-      </div>
-    </div>
-
-    {/* 100% Pure Spices */}
-    <div className="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-[#E6D7B3] flex items-center space-x-4">
-      <div className="bg-gradient-to-br from-[#F3E5B5] to-[#DDCCA1] p-3 rounded-xl">
-        <Shield className="w-10 h-10 text-[#9F581C]" />
-      </div>
-      <div>
-        <h3 className="font-semibold text-[#4B2E05]">100% Pure Spices</h3>
-        <p className="text-sm text-[#6B4A1C]">Freshly ground & preservative-free</p>
-      </div>
-    </div>
+     {/* Features Section */}
+<section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-center">
 
     {/* Premium Quality */}
-    <div className="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-[#E6D7B3] flex items-center space-x-4">
-      <div className="bg-gradient-to-br from-[#F9EAC7] to-[#DDCCA1] p-3 rounded-xl">
-        <ChefHat className="w-10 h-10 text-[#9F581C]" />
+    <div className="flex flex-col items-center space-y-3">
+      <div className="bg-red-100 p-6 rounded-full flex items-center justify-center">
+        <Ribbon className="w-10 h-10 text-red-500" />
       </div>
-      <div>
-        <h3 className="font-semibold text-[#4B2E05]">Premium Quality</h3>
-        <p className="text-sm text-[#6B4A1C]">Authentic masalas for every dish</p>
-      </div>
+      <h3 className="text-xl font-semibold text-gray-900">Premium Quality</h3>
+      <p className="text-gray-600 text-sm">100% pure and authentic spices</p>
     </div>
+
+    {/* Natural & Fresh */}
+    <div className="flex flex-col items-center space-y-3">
+      <div className="bg-red-100 p-6 rounded-full flex items-center justify-center">
+        <Leaf className="w-10 h-10 text-red-500" />
+      </div>
+      <h3 className="text-xl font-semibold text-gray-900">Natural & Fresh</h3>
+      <p className="text-gray-600 text-sm">No artificial colors or preservatives</p>
+    </div>
+
+    {/* Fast Delivery */}
+    <div className="flex flex-col items-center space-y-3">
+      <div className="bg-red-100 p-6 rounded-full flex items-center justify-center">
+        <Truck className="w-10 h-10 text-red-500" />
+      </div>
+      <h3 className="text-xl font-semibold text-gray-900">Fast Delivery</h3>
+      <p className="text-gray-600 text-sm">Quick and safe doorstep delivery</p>
+    </div>
+
+    {/* Quality Assured */}
+    <div className="flex flex-col items-center space-y-3">
+      <div className="bg-red-100 p-6 rounded-full flex items-center justify-center">
+        <Shield className="w-10 h-10 text-red-500" />
+      </div>
+      <h3 className="text-xl font-semibold text-gray-900">Quality Assured</h3>
+      <p className="text-gray-600 text-sm">Tested and certified products</p>
+    </div>
+
   </div>
 </section>
+
 
 
      {/* Products Section with Filter */}
@@ -441,6 +453,86 @@ export default function PaneerHome() {
 
   {/* Products Grid */}
   <Products products={filteredProducts} />
+</section>
+{/* Customer Testimonials */}
+<section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-yellow-50 rounded-3xl mt-12">
+  <h2 className="text-3xl font-bold text-center text-[#4B2E05]">
+    What Our Customers Say
+  </h2>
+  <p className="text-center text-[#6B4A1C] mt-2">
+    Join thousands of satisfied customers who trust Ever Ruchi Masala
+  </p>
+
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+    {/* Testimonial 1 */}
+    <div className="bg-white p-6 rounded-xl shadow-lg border border-[#E6D7B3]">
+      <div className="flex items-center space-x-4 mb-4">
+        <img
+          src="https://randomuser.me/api/portraits/women/68.jpg"
+          alt="Priya Sharma"
+          className="w-12 h-12 rounded-full object-cover"
+        />
+        <div>
+          <h3 className="font-semibold text-[#4B2E05]">Priya Sharma</h3>
+          <p className="text-sm text-[#6B4A1C]">Mumbai</p>
+        </div>
+      </div>
+      <div className="flex items-center mb-4 text-yellow-500">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} className="w-4 h-4" />
+        ))}
+      </div>
+      <p className="text-[#4B2E05] text-sm">
+        "The quality of spices is exceptional! My curries have never tasted better. Highly recommend Ever Ruchi Masala."
+      </p>
+    </div>
+
+    {/* Testimonial 2 */}
+    <div className="bg-white p-6 rounded-xl shadow-lg border border-[#E6D7B3]">
+      <div className="flex items-center space-x-4 mb-4">
+        <img
+          src="https://randomuser.me/api/portraits/men/65.jpg"
+          alt="Rajesh Kumar"
+          className="w-12 h-12 rounded-full object-cover"
+        />
+        <div>
+          <h3 className="font-semibold text-[#4B2E05]">Rajesh Kumar</h3>
+          <p className="text-sm text-[#6B4A1C]">Delhi</p>
+        </div>
+      </div>
+      <div className="flex items-center mb-4 text-yellow-500">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} className="w-4 h-4" />
+        ))}
+      </div>
+      <p className="text-[#4B2E05] text-sm">
+        "Authentic taste and aroma. These spices remind me of my grandmother's cooking. Pure and fresh!"
+      </p>
+    </div>
+
+    {/* Testimonial 3 */}
+    <div className="bg-white p-6 rounded-xl shadow-lg border border-[#E6D7B3]">
+      <div className="flex items-center space-x-4 mb-4">
+        <img
+          src="https://randomuser.me/api/portraits/women/65.jpg"
+          alt="Anita Patel"
+          className="w-12 h-12 rounded-full object-cover"
+        />
+        <div>
+          <h3 className="font-semibold text-[#4B2E05]">Anita Patel</h3>
+          <p className="text-sm text-[#6B4A1C]">Ahmedabad</p>
+        </div>
+      </div>
+      <div className="flex items-center mb-4 text-yellow-500">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} className="w-4 h-4" />
+        ))}
+      </div>
+      <p className="text-[#4B2E05] text-sm">
+        "Best masala brand I've ever used. The garam masala is absolutely perfect. Will order again!"
+      </p>
+    </div>
+  </div>
 </section>
 
     </div>
